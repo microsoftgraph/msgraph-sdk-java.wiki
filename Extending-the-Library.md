@@ -16,7 +16,7 @@ For each file we generate two copies: one base copy and one extension copy. The 
 
 This ensures that custom code added to extension classes is not overwritten. It also enables easy discoverability for developers, since they will program against the same classes regardless of whether custom functionality is introduced.
 
-
+![Generation process diagram](https://github.com/microsoftgraph/msgraph-sdk-java/blob/master/docs/Generator.png)
 
 ## Adding your custom functionality
 You can make a PR to any of the files within the extensions folder of the models and requests folders. Consider the scope of the change you would like to make. For example, if you are looking to enable access to a feature that is applicable to all of Graph, consider extending the `GraphServiceClient`. Conversely, if your change only affects a specific part of a workload, restrict your changes to the specific model or request builder that handles this functionality. In your PR we can work with you to help you achieve the correct scope if you are unsure.
