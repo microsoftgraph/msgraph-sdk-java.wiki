@@ -2,7 +2,7 @@
 The Microsoft Graph SDK for Java is designed to look just like the Microsoft Graph APIs.
 
 ## GraphServiceClient
-A `GraphServiceClient` is always associated with an authentication provider to ensure requests are authenticated. This can be created by using the **Builder** subclass of the `GraphServiceClient` implementation, `buildClient()`.  All requests use this object to send information to the service and it should be constructed once for your applications life cycle.
+A `GraphServiceClient` is always associated with an authentication provider to ensure requests are authenticated. This can be created using a builder returned by the static method `GraphServiceClient.builder()`. All requests use a `GraphServiceClient` object to send information to the service and it should be constructed once for your applications life cycle.
 
 ## Resource model
 Resources, like items or drives, are represented by `DriveItem` and `Drive`, respectively. These objects contain properties that represent the properties of a resource. These objects can't make calls against the service-they are purely models.
