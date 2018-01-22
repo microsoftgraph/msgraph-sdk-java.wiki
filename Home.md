@@ -11,7 +11,7 @@ Users can begin developing immediately by connecting with the REST API directly 
 - Request builders make it easy for you to discover the paths through which you can access the rich data stores in Graph
 - Helpers for Graph functionality such as pagination and webhooks as well as workload-specific helpers for products such as OneNote and Planner simplify accomplishing specific scenarios
 
-## What the SDK doesn't do
+## Using the SDK with an Authentication Library
 - Currently, the SDK does not handle authentication against Azure Active Directory. You will need to select an OAuth2 package that suits your authentication needs. First-party auth libraries are available from AAD:
   - [MSAL](https://github.com/AzureAD/microsoft-authentication-library-for-android): Microsoft Authentication Library - supports converged auth for both consumer and business accounts (Android)
 
