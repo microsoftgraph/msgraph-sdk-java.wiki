@@ -1,7 +1,10 @@
 When you create a new `GraphServiceClient`, you are required to pass in an instance of `ILogger`. If you create a new client using the default configuration:
 
 ```Java
-GraphServiceClient client = GraphServiceClient.builder().fromConfig(mClientConfig).buildClient();
+GraphServiceClient client = GraphServiceClient
+  .builder()
+  .fromConfig(mClientConfig)
+  .buildClient();
 ```
 
 a new `DefaultLogger` is created on your behalf. You can access this logger directly from the client:
