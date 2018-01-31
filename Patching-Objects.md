@@ -17,7 +17,7 @@ patchMe.givenName = "Beth";
 // the patchMe object to specify WHAT to patch. Set the 
 // results to realMe since this patch call returns the 
 // updated user.
-realMe =  graphClient
+realMe = graphClient
     .users(realMe.userPrincipalName)
     .buildRequest()
     .patch(patchMe);
