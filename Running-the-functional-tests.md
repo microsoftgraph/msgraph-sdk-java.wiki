@@ -1,7 +1,4 @@
-# Running the functional tests
-
-## What the tests do
-The functional tests are written to reach the API service directly, instead of mocking responses. This allows us to verify that a workload (such as Outlook or Excel) can perform its key scenarios successfully by using the Java SDK.
+Functional tests are written to reach the API service directly, instead of mocking responses. This allows us to verify that a workload (such as Outlook or Excel) can perform its key scenarios successfully by using the Java SDK.
 
 ## When to run the tests
 To contribute general improvements to the SDK, it is not necessary to run the functional tests. Currently, these tests are ignored by CI. However, if you are making large changes or are contributing helper methods to a specific workload, you can run these to ensure live calls continue to work as expected.
