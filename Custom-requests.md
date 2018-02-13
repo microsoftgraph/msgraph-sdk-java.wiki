@@ -1,4 +1,4 @@
-# Making Custom Calls to Graph
+# Making custom calls to Graph
 The Graph SDK attempts to enable all available scenarios through Microsoft Graph. There are times, however, through errors or custom Graph functionality, that makes calling the desired endpoint not possible through the provided requests and builders. You may also want to access bleeding-edge features or beta functionality that has not yet reached the SDK. You can use custom requests to get the data you need regardless of the state of the library.
 
 ## Creating a custom request
@@ -23,7 +23,7 @@ String country = me.additionalDataManager().get("country").getAsString();
 ```
 
 ## Deserializing new objects
-If you are not deserializing to an existing model, the results will be deserialized into a JsonObject:
+If you are not deserializing to an existing model, the results are deserialized into a JsonObject:
 
 ```java
 JsonObject response = graphClient
