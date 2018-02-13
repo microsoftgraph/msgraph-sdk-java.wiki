@@ -3,19 +3,19 @@ The Microsoft Graph SDK for Java allows you to work with item collections in the
 
 Collection information is contained within a `BaseCollectionPage` object, to which there are three core aspects:
 * `getCurrentPage` The list of items within the current page.
-* `getNextPage` The next page request builder. `null` if there are no additional pages.
+* `getNextPage` The next page request builder; `null` if there are no additional pages.
 * `getRawObject` The json that represents this page response, containing additional data.
 
 ## Getting a children collection by expansion
-There are several navigation properties within the Microsoft Graph service which can be expanded and returned in collections pages.  In order to access these properties, the service request needs to call `expand(...)` once the request is issued.
+There are several navigation properties within the Microsoft Graph service that can be expanded and returned in collections pages. To access these properties, the service request needs to call `expand(...)` after the request is issued.
 
-#### Parameters
+### Parameters
 
 |Name|Description|
 |----|-----------|
 |_itemId_|The item id of the item that has the children.|
 |_propertyToExpand_|The name of the navigation property to expand.|
-|_callback_|The callback when the get call is returned.|
+|_callback_|The callback when the `get` call is returned.|
 
 ```java
 final String itemId = "0000000000000000000000";
@@ -43,12 +43,12 @@ graphServiceClient
 
 You can reference navigation properties directly by using the `children()` function within the item's request builder.
 
-#### Parameters
+### Parameters
 
 |Name|Description|
 |----|-----------|
 |_itemId_|The item id of the item that has the children.|
-|_callback_|The callback when the get call is returned.|
+|_callback_|The callback when the `get` call is returned.|
 
 ```java
 final String itemId = "0000000000000000000000";
@@ -71,12 +71,14 @@ graphServiceClient
 ```
 
 ## Getting the next page
-When getting a collection response, the `getNextPage()` function will return the null if there are no more pages, or the request builder to get the next page.  By using these request builders you can retrieve all of the items under a collection no matter the size.
+When getting a collection response, the `getNextPage()` function returns the null if there are no more pages, or the request builder to get the next page. By using these request builders, you can retrieve all of the items under a collection no matter the size.
+
+### Parameters
 
 |Name|Description|
 |----|-----------|
-|**itemId**|The item id of the item that has the children|
-|**callback**|The callback when the get call is returned|
+|*itemId*|The item id of the item that has the children.|
+|*callback*|The callback when the `get` call is returned.|
 
 
 ```java
@@ -109,7 +111,7 @@ graphServiceClient
 
 You can create a folder within an item collection by using the request builders `drive`, `items`, and `children` with the `create` method.
 
-#### Parameters
+### Parameters
 
 |Name|Description|
 |----|-----------|
