@@ -1,4 +1,3 @@
-# Working with Open types
 The Microsoft Graph SDK for Java allows you to capture, inspect, modify, and export properties not captured by the SDK's built-in native entity definitions.
 
 Suppose you have an `EntityType` describing a vehicle:
