@@ -1,5 +1,3 @@
-# Extending the library
-
 One of the goals of this library is to make it easy for both internal and external contributors to make changes to the library to make it easier to use.
 
 ## How the library is generated
