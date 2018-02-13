@@ -107,7 +107,7 @@ graphServiceClient
     .get(callback);
 ```
 
-## Create a folder
+## Creating a folder
 
 You can create a folder within an item collection by using the request builders `drive`, `items`, and `children` with the `create` method.
 
