@@ -1,4 +1,6 @@
-When you create a new `GraphServiceClient`, you are required to pass in an instance of `ILogger`. If you create a new client using the default configuration:
+When you create a new `GraphServiceClient`, you are required to pass in an instance of `ILogger`. 
+
+If you create a new client by using the default configuration...
 
 ```Java
 GraphServiceClient client = GraphServiceClient
@@ -7,16 +9,16 @@ GraphServiceClient client = GraphServiceClient
   .buildClient();
 ```
 
-a new `DefaultLogger` is created on your behalf. You can access this logger directly from the client:
+...a new `DefaultLogger` is created on your behalf. You can access this logger directly from the client:
 
 ```Java
 client.getLogger();
 ```
 
-By default, the logger level is set to `ERROR`. To set the logger level,
+By default, the logger level is set to `ERROR`. To set the logger level:
 
 ```Java
 client.getLogger().setLoggingLevel(LoggerLevel.DEBUG);
 ```
 
-Enabling `DEBUG` logging will show you the full HTTP response errors you receive, which can be very helpful when determining errors in your code or determining service or SDK bugs.
+Enabling `DEBUG` logging shows you the full HTTP response errors you receive, which can be very helpful when determining errors in your code or determining service or SDK bugs.
