@@ -1,5 +1,5 @@
 ## Creating PATCH requests
-When creating PATCH requests to the API, you will need to create a new PATCH object that contains only the information you wish to update. This should be distinct from any objects you receive from the service from a GET or a POST.
+When creating PATCH requests to the API, you need to create a new PATCH object that contains only the information you want to update. This should be distinct from any objects you receive from the service from a GET or a POST.
 
 ```Java
 // The realMe user has an identifier and represents the
@@ -26,7 +26,7 @@ realMe = graphClient
 One reason for this is that an object may contain properties that are read-only and cannot be updated via PATCH. The service may choose not to ignore data that has not changed.
 
 ## Setting properties to null
-To support PATCH operations involving null values, specify the property name you wish to nullify:
+To support PATCH operations involving null values, specify the property name that you want to nullify:
 
 ```Java
 user
