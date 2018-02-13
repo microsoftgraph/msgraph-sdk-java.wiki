@@ -1,7 +1,8 @@
-# Working with Open Types
+# Working with Open types
 The Microsoft Graph SDK for Java allows you to capture, inspect, modify, and export properties not captured by the SDK's built-in native entity definitions.
 
-Suppose you have an `EntityType` describing a Vehicle:
+Suppose you have an `EntityType` describing a vehicle:
+
 ```xml
 <EntityType Name="vehicle" BaseType="your.namespace.entity" OpenType="true">
    <Property Name="make" Type="Edm.String" Unicode="false" />
@@ -11,6 +12,7 @@ Suppose you have an `EntityType` describing a Vehicle:
 ```
 
 Represented as JSON, this object might take the following form:
+
 ```json
 {
     "id": "9043ff12-6046-495f-8a0f-4a0f65a3f288",
@@ -21,6 +23,7 @@ Represented as JSON, this object might take the following form:
 ```
 
 As a native Java object, you might choose to implement this entity thusly:
+
 ```java
 class Vehicle extends BaseEntity {
     String make;
@@ -29,7 +32,7 @@ class Vehicle extends BaseEntity {
 }
 ```
 
-Because `vehicle` is defined as an `OpenType`, additional undeclared properties may be sent by the web service: in this case, a license plate number.
+Because `vehicle` is defined as an `OpenType`, additional undeclared properties may be sent by the web service, in this case, a license plate number.
 
 ```json
 {
@@ -46,7 +49,7 @@ With the addition of the `AdditionalDataManager` (as of `v1.1.1`), capture and t
 ## Examples
 
 ### Querying undeclared properties
-Using the above example, we'll query our vehicle entity for the undeclared `licensePlate` property:
+Using the earlier example, we query our vehicle entity for the undeclared `licensePlate` property:
 
 ```java
 // Load a Vehicle
@@ -60,7 +63,8 @@ String licensePlate =
         .getAsString();
 ```
 
-### Initialize undeclared properties
+### Initializing undeclared properties
+
 To specify an undeclared property, the following syntax may be used:
 
 ```java
