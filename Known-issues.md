@@ -1,4 +1,3 @@
-# Known issues
 The Graph library is a snapshot of the Microsoft Graph and may not be in sync with the current service. Because this library is generated, the generator may fail to address all potential scenarios in the Graph. Furthermore, service behavior changes may not be reflected in the library because the development of the library and the Microsoft Graph are loosely coupled.
 
 ## No annotation support
