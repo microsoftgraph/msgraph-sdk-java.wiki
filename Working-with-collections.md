@@ -1,4 +1,4 @@
-# Collections in the Microsoft Graph SDK for Java
+## Collections in the Microsoft Graph SDK for Java
 The Microsoft Graph SDK for Java allows you to work with item collections in the Microsoft Graph service.
 
 Collection information is contained within a `BaseCollectionPage` object, to which there are three core aspects:
