@@ -1,29 +1,30 @@
 # Overview for the Microsoft Graph SDK for Java
+
 The Microsoft Graph SDK for Java is designed to look just like the Microsoft Graph APIs.
 
 ## GraphServiceClient
-A `GraphServiceClient` is always associated with an authentication provider to ensure requests are authenticated. This can be created using a builder returned by the static method `GraphServiceClient.builder()`. All requests use a `GraphServiceClient` object to send information to the service and it should be constructed once for your applications life cycle.
+A `GraphServiceClient` is always associated with an authentication provider to ensure requests are authenticated. This can be created by using a builder returned by the static method `GraphServiceClient.builder()`. All requests use a `GraphServiceClient` object to send information to the service, and it should be constructed once for your application's life cycle.
 
 ## Resource model
-Resources, like items or drives, are represented by `DriveItem` and `Drive`, respectively. These objects contain properties that represent the properties of a resource. These objects can't make calls against the service-they are purely models.
+Resources, like items or drives, are represented by `DriveItem` and `Drive`, respectively. These objects contain properties that represent the properties of a resource. These objects can't make calls against the service; they are purely models.
 
-To get the name of an item you address the `name` property. It is possible for any of these properties to be null at any time.
+To get the name of an item, you address the `name` property. It is possible for any of these properties to be null at any time.
 
-The resources that are generated map to the json model described by the [$metadata service document](https://graph.microsoft.com/v1.0/$metadata). There are items that might not be exposed because they expire very quickly or represent functionality that is not featured in this SDK as of yet. To access these fields use `getRawObject()` on the model items and access the specific properties that are not in the model.
+The resources that are generated map to the json model described by the [$metadata service document](https://graph.microsoft.com/v1.0/$metadata). There are items that might not be exposed because they expire very quickly or represent functionality that is not featured in this SDK as of yet. To access these fields, use `getRawObject()` on the model items and access the specific properties that are not in the model.
 
 Advanced users can use the [MSGraph SDK Code Generator](https://github.com/microsoftgraph/MSGraph-SDK-Code-Generator) in concert with updated $metadata from the [beta](https://graph.microsoft.com/beta/$metadata) or other preview endpoints.
 
 ## Issuing requests
-To make requests against the service, first build a request with **RequestBuilder** and then build it into a Request object, which is then sent against the service. This follows the URL scheme that the Microsoft Graph API uses for all its resources.
+To make requests against the service, first build a request with **RequestBuilder**, and then build it into a Request object, which is then sent against the service. This follows the URL scheme that the Microsoft Graph API uses for all its resources.
 
 ### Request builders
-To generate requests you chain together calls on request builder objects. You get the first request builder from the `GraphServiceClient` object. To get a drive, create a request builder by calling **GraphServiceClient.me**.
+To generate requests, you chain together calls on request builder objects. You get the first request builder from the `GraphServiceClient` object. To get a drive, create a request builder by calling **GraphServiceClient.me**.
 
 |Task            | SDK               | URL                             |
 |:---------------|:-----------------:|:--------------------------------|
 |Get the user     | `GraphServiceClient.me()` | GET graph.microsoft.com/v1.0/me|
 
-`me` will return an `IUserRequestBuilder` object. From `me`, you can continue to chain the requests to get everything else in the API, like a drive.
+`me` returns an `IUserRequestBuilder` object. From `me`, you can continue to chain the requests to get everything else in the API, like a drive.
 
 |Task            | SDK                                | URL                                       |
 |:---------------|:----------------------------------:|:------------------------------------------|
@@ -33,7 +34,7 @@ To generate requests you chain together calls on request builder objects. You ge
 Here, `GraphServiceClient.me().drive()` returns an `IUserRequestBuilder` that contains a method `drive(...)` to get an `IUserRequestBuilder`.
 
 ### Requests
-Once you have constructed the request you call the `buildRequest()` method on the request builder. This will construct the request object needed to make calls against the service.
+After you have constructed the request, you call the `buildRequest()` method on the request builder. This constructs the request object needed to make calls against the service.
 
 For an item you call:
 
@@ -45,7 +46,7 @@ final IDriveItemRequest itemRequest = graphServiceClient
     .buildRequest();
 ```
 
-All request builders have a `buildRequest()` method that can generate a `IHttpRequest` object. Request objects may have different methods on them depending on the type of request. To get an item you call:
+All request builders have a `buildRequest()` method that can generate an `IHttpRequest` object. Request objects may have different methods on them depending on the type of request. To get an item, you call:
 
 ```java
 itemRequest.get(new ICallback<DriveItem>{
@@ -60,7 +61,8 @@ itemRequest.get(new ICallback<DriveItem>{
 });
 ```
 
-You could also chain this together with call above :
+You could also chain this together with the earlier call:
+
 ```java
 
 graphServiceClient
@@ -80,11 +82,11 @@ graphServiceClient
     });
 ```
 
-See [items](/docs/items.md) for more info on items and [errors](/docs/errors.md) for more info on errors.
+For more information about items, see [items](/docs/items.md). For more information about errors, see [errors](/docs/errors.md).
 
 ## Query options
 
-If you only want to retrieve certain properties of a resource, you use `select` specify them. Here's how to get only the names and ids of an item:
+If you only want to retrieve certain properties of a resource, you use `select` to specify them. Here's how to get only the names and ids of an item:
 
 ```java
 graphServiceClient
@@ -101,7 +103,7 @@ graphServiceClient
     });
 ```
 
-To expand certain properties on resources you can call a similar `expand` method, like this:
+To expand certain properties on resources, you can call a similar `expand` method, like this:
 
 ```java
 graphServiceClient
@@ -120,7 +122,7 @@ graphServiceClient
 
 ## Additional request options
 
-If you need to include more specific behavior during a request, there are `Option` objects that you can add when calling `buildRequest`.
+If you need to include more specific behavior during a request, you can add `Option` objects when calling `buildRequest`.
 
 Here's an example of how to add an additional query parameter to sort the returned collection page results by size:
 
@@ -145,7 +147,7 @@ graphServiceClient
     });
 ```
 
- Here's how to add an additional HTTP header to request only a specific set of bytes from a file (partial download):
+Here's how to add an additional HTTP header to request only a specific set of bytes from a file (partial download):
 
  ```java
 final String myItemId = "1234"; // The id of the item to download
